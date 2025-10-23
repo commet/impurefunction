@@ -4,7 +4,14 @@ import asyncio
 import time
 import random
 from typing import Dict, Any
+import logging
+import sys
 import structlog
+
+structlog.configure(
+    wrapper_class=structlog.make_filtering_bound_logger(logging.INFO),
+    logger_factory=structlog.PrintLoggerFactory(file=sys.stderr)
+)
 
 logger = structlog.get_logger()
 

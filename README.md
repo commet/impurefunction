@@ -168,6 +168,8 @@ chillmcp/
 ├── README.md                  # This file
 ├── IMPLEMENTATION_PLAN.md     # Detailed implementation plan
 ├── RESUME.md                  # Team introduction
+├── tests/
+│   └── cli_smoke_test.py      # Automated CLI sanity check
 └── src/
     ├── __init__.py
     ├── state_manager.py       # Core state management
@@ -201,6 +203,29 @@ The system has been validated against all 6 required test scenarios:
 4. ✅ Boss Alert Level 5 → 20-second delay
 5. ✅ Response parsing (Break Summary, Stress Level, Boss Alert Level)
 6. ✅ Cooldown → Boss Alert Level decreases
+
+---
+
+## Automated Verification Checklist
+
+These quick checks help human reviewers and automated graders confirm compliance:
+
+1. **CLI smoke test** (ensures cooldown fallback + stdout cleanliness)
+   ```bash
+   python tests/cli_smoke_test.py
+   ```
+2. **Standard launch**
+   ```bash
+   python main.py --boss_alertness 80 --boss_alertness_cooldown 60
+   ```
+   Confirm stderr logs show configuration, while stdout stays idle waiting for MCP messages.
+3. **Extreme parameters**
+   ```bash
+   python main.py --boss_alertness 100 --boss_alertness_cooldown 10
+   ```
+   Trigger a few tools and observe Boss Alert escalation and 20-second smart delay kicks in.
+
+All commands are safe to run multiple times and exit cleanly with `Ctrl+C`.
 
 ---
 

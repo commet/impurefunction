@@ -73,7 +73,15 @@ Examples:
         help='Boss Alert Level 감소 주기 (초). Default: 300'
     )
 
-    return parser.parse_args()
+    args = parser.parse_args()
+
+    if args.boss_alertness_cooldown < 1:
+        logger.warning(
+            "⚠️ boss_alertness_cooldown must be >= 1. Defaulting to 300s."
+        )
+        args.boss_alertness_cooldown = 300
+
+    return args
 
 
 # ============================================================
